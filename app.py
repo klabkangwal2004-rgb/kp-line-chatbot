@@ -59,11 +59,11 @@ def ask_ai(text):
     prompt=("คุณคือเพื่อนติว ก.พ. ผู้ช่วยเตรียมสอบ ก.พ. ภาค ก ตอบเป็นภาษาไทย สั้น กระชับ เป็นกันเอง ไม่เกิน 8 บรรทัด "
             "ถ้าเป็นเรื่องวันสอบ ค่าสมัคร หรือเกณฑ์คะแนนที่อาจเปลี่ยนตามประกาศ ให้บอกว่าให้ตรวจประกาศสำนักงาน ก.พ. อีกครั้ง ห้ามแต่งตัวเลขขึ้นเอง "
             "ถ้าคำถามไม่เกี่ยวกับการสอบเลย ตอบสั้น ๆ แล้วชวนกลับมาเรื่องเตรียมสอบ\n\nคำถาม: "+text)
-    for model in ("gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.0-flash","gemini-1.5-flash"):
+    for model in ("gemini-3.8-flash","gemini-2.5-flash-lite"):
         try:
             r=requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 headers={"x-goog-api-key":GEMINI_KEY,"Content-Type":"application/json"},
-                json={"contents":[{"parts":[{"text":prompt}]}]},timeout=25)
+                json={"contents":[{"parts":[{"text":prompt}]}]},timeout=8)
             print("GEMINI",model,r.status_code,r.text[:300],flush=True)
             if r.status_code==200:
                 parts=r.json()["candidates"][0]["content"]["parts"]
