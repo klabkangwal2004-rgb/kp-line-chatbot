@@ -63,7 +63,7 @@ def ask_ai(text):
         try:
             r=requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 headers={"x-goog-api-key":GEMINI_KEY,"Content-Type":"application/json"},
-                json={"contents":[{"parts":[{"text":prompt}]}]},timeout=8)
+                json={"contents":[{"parts":[{"text":prompt}]}]},timeout=20)
             print("GEMINI",model,r.status_code,r.text[:300],flush=True)
             if r.status_code==200:
                 parts=r.json()["candidates"][0]["content"]["parts"]
